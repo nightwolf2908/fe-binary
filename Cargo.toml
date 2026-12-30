@@ -1,0 +1,22 @@
+[package]
+name = "fe"
+version = "0.1.0"
+edition = "2024"
+description = "A file explorer for the Linux terminal that can also be your desktop file chooser"
+license = "MIT"
+repository = "https://github.com/nightwolf2908/fe-binary"
+publish = false
+
+[dependencies]
+blocking = "1.7.0"
+chrono = { version = "0.4.46", default-features = false, features = ["clock"] }
+globset = "0.4.22"
+ignore = "0.4.35"
+ratatui = "0.30"
+unicode-width = "0.2"
+zbus = "6.11.1"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
